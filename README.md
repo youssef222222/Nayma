@@ -1,3 +1,4 @@
+
 # Nayma — Productivity App
 
 ## Online mode (default)
@@ -63,3 +64,7 @@ Delete the `.env.local` file (or rename it). The app will use the cloud credenti
 - To reset the local database: `supabase db reset`
 - To stop local Supabase: `supabase stop`
 - To check status: `supabase status`
+
+# Nayma
+Full-stack web application built with Next.js and Supabase about organisation timining with an assistant AI
+
