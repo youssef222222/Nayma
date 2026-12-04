@@ -1,0 +1,13 @@
+{
+  "projectId": "72272449",
+  "functions": {
+    "ai-assistant": {
+      "hasChanged": false,
+      "hash": "2786d3d957e8937ddb1513e623dc7445c8a9a3552332d65271fb444562a3b662"
+    },
+    "contact-messages": {
+      "hasChanged": false,
+      "hash": "8be9431afc4796e38e047e600a647bd0146c396cddea99ac1cd8640bab7f7795"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes grow {
+  from { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes drop {
+  from { transform: translateY(-22px); opacity: 0; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes landing-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(22px, -18px, 0) scale(1.06); }
+}
+
+.landing-grid {
+  background-image: linear-gradient(rgba(63, 85, 232, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(63, 85, 232, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 68%);
+}
+
+.landing-orb {
+  filter: blur(2px);
+  opacity: 0.22;
+  animation: landing-drift 11s ease-in-out infinite;
+}
+
+.landing-orb-blue {
+  background: #8b9cff;
+}
+
+.landing-orb-teal {
+  background: #63d8bc;
+  animation-delay: -4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 3D card hover effect */
+.card-3d {
+  transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass {
+  background: rgba(15,23,42,0.7);
+}
+
+/* Shimmer effect for loading */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth fade-up entrance */
+.fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
+
+/* In-progress task: living pulse */
+@keyframes inprogress-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+}
+.inprogress-pulse { animation: inprogress-pulse 2s ease-in-out infinite; }
+
+/* Shimmer bar sweeping across an in-progress task */
+@keyframes inprogress-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.inprogress-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.12), transparent);
+  width: 60%;
+  animation: inprogress-shimmer 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animated indicator dot for the in-progress state */
+@keyframes inprogress-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.6); }
+}
+.inprogress-dot { animation: inprogress-dot 1.2s ease-in-out infinite; }
+
+/* Timeline block: subtle breathing while in progress */
+@keyframes inprogress-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.08); }
+}
+.inprogress-breathe { animation: inprogress-breathe 1.8s ease-in-out infinite; }
